@@ -1,7 +1,7 @@
 // Emily Ou — a late-night desk.
 // The scene is modelled in code below; the words come from content.js.
 
-import * as C from './content.js?v=13'
+import * as C from './content.js?v=12'
 
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -16,7 +16,7 @@ function renderProjects() {
   const p = C.projects[projIndex]
   const n = C.projects.length
   $('#projects').innerHTML = `
-    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>projects</b><span class="project-path">~/emily/${esc(p.id)}</span><span class="sp"></span>
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>projects</b><span>~/emily/${esc(p.id)}</span><span class="sp"></span>
       <span class="pager"><button class="ib" data-step="-1" aria-label="Previous project">←</button><span class="n">${projIndex + 1} / ${n}</span><button class="ib" data-step="1" aria-label="Next project">→</button></span>
       <button class="ib" data-go="home" aria-label="Close">✕</button></div>
     <div class="proj">
@@ -136,9 +136,9 @@ document.addEventListener('keydown', (e) => {
 /* ---------------------------------------------------------------- boot */
 
 const bootLines = [
-  ['Ge (Emily) Ou  ·  ', 'late-night desk'],
+  ['EO-BIOS v6.3  ·  late-night edition', ''],
   ['', ''],
-  ['Loading profile ............. ', 'Data Analytics · University of Michigan'],
+  ['Detecting home drives ....... ', 'Beijing · Chicago (South Loop) · Ann Arbor'],
   ['Loading desk.scene .......... ', '__LOAD__'],
   ['Checking caffeine ........... ', 'low, ramen instead'],
   ['Room lights ................. ', "off — it's 1 a.m."],
@@ -472,10 +472,10 @@ async function buildScene() {
     g.fillStyle = '#9aa1a8'; g.font = '400 15px "Geist Mono", ui-monospace, monospace'; g.fillText('resume.md — zsh', 16, 22)
     const lines = [
       ['#7fe6dc', '>>> emily.status()'], ['', ''],
-      ['#e9ecee', 'focus      : data analytics'], ['#e9ecee', 'studying   : M.S. Information'], ['#e9ecee', '             @ UMich'],
-      ['#e9ecee', 'based in   : Ann Arbor, MI'], ['#e9ecee', 'building   : Michigan Dining tool'], ['#e9ecee', 'playing    : Stardew Valley'],
+      ['#e9ecee', 'role       : data analyst'], ['#e9ecee', 'studying   : M.S. Information'], ['#e9ecee', '             @ UMich'],
+      ['#e9ecee', 'based in   : Ann Arbor / Chicago'], ['#e9ecee', 'building   : bike-share forecast'], ['#e9ecee', 'playing    : Stardew Valley'],
       ['#e9ecee', 'rooting for: #63'], ['', ''], ['#7fe6dc', '>>> open("resume.md")'], ['#9aa1a8', '# experience'],
-      ['#c9ced3', '- Wefluens'], ['#c9ced3', '- Woooly.ai'], ['#c9ced3', '- UChicago research'], ['#c9ced3', '- U-M Rackham'], ['', ''], ['#9aa1a8', '# education'],
+      ['#c9ced3', '- Rackham Graduate School'], ['#c9ced3', '- Wefluens'], ['#c9ced3', '- Woooly.ai'], ['', ''], ['#9aa1a8', '# education'],
       ['#c9ced3', '- University of Michigan'], ['#c9ced3', '- University of Chicago'], ['#c9ced3', '- Univ. of Intl Relations'], ['', ''], ['#7fe6dc', '>>> _'],
     ]
     g.font = '400 19px "Geist Mono", ui-monospace, monospace'

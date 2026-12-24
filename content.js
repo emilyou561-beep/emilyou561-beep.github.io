@@ -15,43 +15,6 @@ export const site = {
 
 export const projects = [
   {
-    id: 'hospital',
-    title: 'Hospital spending and 30-day mortality',
-    org: 'Health data analysis',
-    period: '2026',
-    pitch:
-      'Does it matter when hospitals spend money? I linked five CMS datasets in MySQL. Higher spending during a stay was associated with lower mortality. After discharge, the pattern reversed. The SHAP plot shows the steepest rise in predicted mortality between $10K and $15K in post-discharge spending.',
-    image: 'img/projects/hospital.png',
-    alt: 'SHAP values for post-discharge spending rise most sharply between $10,000 and $15,000, then level off.',
-    metrics: [
-      { value: '3,107', label: 'acute care hospitals in the database' },
-      { value: '2,862', label: 'hospitals with complete records for modeling' },
-      { value: '0.361', label: 'test R² for XGBoost, vs. 0.358 for linear regression' },
-    ],
-    stack: ['MySQL', 'Python', 'Regression', 'Random forest', 'XGBoost', 'SHAP'],
-    links: [
-      { label: 'Study and code', href: 'https://github.com/emilyou561-beep/hospital-spending-mortality-db' },
-      { label: 'Regression notebook', href: 'https://github.com/emilyou561-beep/hospital-spending-mortality-db/blob/main/regression/hospital_regression.ipynb' },
-    ],
-  },
-  {
-    id: 'michigan',
-    title: 'Michigan Dining Sustainability Navigator',
-    org: 'Project lead · U-M AI Clinic',
-    period: 'Oct 2026 – present',
-    pitch:
-      'I led a team of four students in building a sourcing assessment for Michigan Dining. We turned vendor feedback and client documents into questions, scores and a PDF action plan. I continued developing the tool independently after our five-week prototype.',
-    image: 'img/projects/michigan.jpg',
-    alt: 'Michigan Dining’s assessment home page with an example sourcing score and next steps',
-    metrics: [
-      { value: '8', label: 'areas scored, with coverage and confidence shown on every result' },
-      { value: '3', label: 'next steps per result, each linked to an approved source' },
-      { value: '1-click', label: 'Google Sheets sync feeding a sanitized supplier catalog' },
-    ],
-    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite', 'Docker', 'Google Sheets'],
-    links: [{ label: 'Case study', href: 'https://github.com/emilyou561-beep/michigan-dining-sustainability-showcase' }],
-  },
-  {
     id: 'indego',
     title: 'Which bike stations will run out today?',
     org: 'Personal project',
@@ -71,6 +34,23 @@ export const projects = [
       { label: 'Demand analysis', href: 'https://github.com/emilyou561-beep/indego-bike-share-analysis' },
       { label: 'Tableau dashboard', href: 'https://public.tableau.com/app/profile/emily.ou2684/viz/IndegoTablet2_17905244322180/Demandisoutpacingnetworkexpansionledbye-bikes' },
     ],
+  },
+  {
+    id: 'michigan',
+    title: 'Michigan Dining Sustainability Navigator',
+    org: 'U-M AI Clinic · client: Michigan Dining · Project lead',
+    period: 'Oct 2026 – present',
+    pitch:
+      'I led a team of four students at the U-M AI Clinic. We built a tool that helps Michigan Dining assess sourcing practices, flag missing evidence and download a PDF action plan with citations. I continued developing it independently after our five-week prototype.',
+    image: 'img/projects/michigan.jpg',
+    alt: 'The Navigator dashboard with scores per area and recommended actions',
+    metrics: [
+      { value: '8', label: 'areas scored, with coverage and confidence shown on every result' },
+      { value: '3', label: 'next steps per result, each linked to an approved source' },
+      { value: '1-click', label: 'Google Sheets sync feeding a sanitized supplier catalog' },
+    ],
+    stack: ['Python', 'FastAPI', 'React', 'SQLite', 'Google Sheets'],
+    links: [{ label: 'Case study', href: 'https://github.com/emilyou561-beep/michigan-dining-sustainability-showcase' }],
   },
   {
     id: 'abreadout',
@@ -95,7 +75,7 @@ export const projects = [
   {
     id: 'thesis',
     title: 'Trump-linked firms around U.S. elections',
-    org: "Quantitative market research · UChicago",
+    org: "Master's thesis · University of Chicago",
     period: '2025 – 2026',
     pitch:
       'Do companies with business ties to Trump trade differently when he wins or loses? An event study of linked firms against matched controls over 5, 10 and 20-day windows after the 2020 and 2024 elections.',
@@ -150,14 +130,24 @@ export const projects = [
 
 export const experience = [
   {
+    org: 'University of Michigan · Rackham Graduate School',
+    role: 'Stewardship Data Administrator',
+    place: 'Ann Arbor, MI',
+    period: 'Sep 2026 – present',
+    points: [
+      'Audited and processed 100+ donor and constituent records in 4 days in DART, verifying sources, fixing errors and protecting sensitive information.',
+      'I also serve on the Graduate Student Government staff and develop AI tools at U-M.',
+    ],
+  },
+  {
     org: 'Wefluens',
     role: 'AI Data Operations Intern',
-    place: 'Los Angeles, CA (remote)',
+    place: 'Los Angeles, CA',
     period: 'May – Aug 2026',
     points: [
       'Standardized 6,000+ creator profiles across six linked tables with SQL and Python, checking platform and public opinion data for errors.',
       'Built a Power BI dashboard with daily updates that saved a team of about 40 people roughly 20 hours of manual checks each week.',
-      'Built and deployed an AI tool that turns stakeholder notes into PDF campaign briefs. It filters sensitive information and checks each brief for compliance.',
+      'Built and deployed an AI tool that turns stakeholder notes into PDF campaign briefs, filters sensitive information and checks compliance.',
     ],
   },
   {
@@ -166,53 +156,30 @@ export const experience = [
     place: 'Los Angeles, CA',
     period: 'Dec 2025 – Feb 2026',
     points: [
-      'Designed an A/B test with 14,982 applicants. Starting background checks earlier raised first-batch completion from 26.7% to 42.7%.',
-      'Time to completion fell from 10.2 to 7.1 days and cost per completion dropped from $96 to $70.',
+      'Designed an A/B test with 14,982 applicants. Starting background checks earlier raised first-batch completion from 26.7% to 42.7% (z = 19.2).',
+      'Completion time fell from 10.2 to 7.1 days and cost per completion dropped from $96 to $70.',
       'Analyzed the funnel by channel and recommended moving the survey earlier. Ad conversion rose from 16% to 38%.',
-    ],
-  },
-  {
-    org: 'University of Chicago',
-    role: 'Quantitative Market Researcher',
-    place: 'Chicago, IL',
-    period: 'Sep 2025 – Jun 2026',
-    points: [
-      'Used an event study to compare stock returns for politically connected firms and matched controls after the 2020 and 2024 U.S. elections.',
-      'Tested the difference over three time windows. The 10-day gap after the 2024 election was 4.25 percentage points (p = 0.021).',
-    ],
-  },
-  {
-    org: 'University of Michigan',
-    role: 'Campus roles',
-    place: 'Ann Arbor, MI',
-    period: '2026 – present',
-    points: [
-      'Stewardship Data Administrator at Rackham Graduate School, AI Tool Developer and Graduate Student Government staff member.',
     ],
   },
 ]
 
 export const education = [
-  { school: 'University of Michigan School of Information', degree: 'M.S. in Information (Data Analytics) · GPA 4.00/4.00', period: 'Expected May 2028' },
-  { school: 'University of Chicago', degree: 'Midway Research Scholarship · Thesis on political connections and stock returns', period: 'Jun 2026' },
-  { school: 'University of International Relations', degree: 'B.A. in Politics · GPA 3.69/4.00', period: 'Jun 2025' },
+  { school: 'University of Michigan, School of Information', degree: 'M.S. in Information (Data Analytics) · GPA 4.00/4.00', period: 'Expected May 2028' },
+  { school: 'University of Chicago', degree: 'Midway Research Scholarship · Quantitative market research', period: 'Jun 2026' },
+  { school: 'University of International Relations, Beijing', degree: 'B.A. in Politics · GPA 3.69/4.00', period: 'Jun 2025' },
 ]
 
 export const skills = [
-  ['Analytics', 'Python, pandas, SQL, R, statsmodels, regression, A/B testing, power analysis, CUPED'],
-  ['Modeling', 'scikit-learn, random forest, XGBoost, SHAP'],
-  ['Data tools', 'MySQL, SQLite, Jupyter, Tableau, Power BI, Excel, matplotlib, Streamlit'],
-  ['Development', 'Git, GitHub Actions, pytest, REST APIs'],
-  ['Measurement', 'KPI design, funnel analysis, data cleaning, validation and automated testing'],
+  ['Analytics', 'Python, SQL, R, regression, A/B testing, CUPED, random forest, XGBoost, SHAP'],
+  ['Tools', 'pandas, scikit-learn, statsmodels, MySQL, SQLite, Jupyter, Tableau, Power BI, Excel, GitHub Actions, REST APIs'],
+  ['Quality', 'KPI design, funnel analysis, data cleaning, validation and automated testing with pytest'],
   ['Languages', 'English (fluent), Mandarin (native)'],
 ]
 
 export const about = {
-  hello: "Hi, I’m Emily.",
+  hello: "Hi, I'm Emily.",
   body: [
-    "I’m Ge (Emily) Ou, an M.S. student in Information at the University of Michigan. I study data analytics in Ann Arbor and expect to graduate in May 2028.",
-    "My first big data question came from politics. At UChicago, I studied how stocks moved after elections. These days I’m just as curious about hospital spending and how Michigan Dining chooses suppliers.",
-    "I’m from Beijing. Away from my desk, I like playing tennis and cheering for car 63.",
+    "I’m Ge (Emily) Ou, a geek at heart who loves both code and the humanities. I’m from Beijing and study data analytics at the University of Michigan. My thesis at UChicago was about elections and stock prices. Lately I’ve been studying hospital spending and building a sustainability tool for Michigan Dining.",
   ],
   facts: [
     ['Favorite sport', 'Tennis'],
